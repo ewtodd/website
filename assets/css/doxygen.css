@@ -171,9 +171,9 @@ tr.groupHeader > td {
  *
  * Everything above is the palette. Everything below is the layer that makes
  * the generated reference read as part of ethanwtodd.com rather than as a
- * doxygen site that happens to share its colours: a faint grid under the
- * content, hairline rules, corner ticks on panels, and mono uppercase labels
- * used the way a drawing sheet uses annotations.
+ * doxygen site that happens to share its colours: hairline rules, corner ticks
+ * on panels, and mono uppercase labels used the way a drawing sheet uses
+ * annotations.
  *
  * It is written against doxygen-awesome's selectors and loads after it. Where
  * a rule fights the theme rather than extending it, that is called out.
@@ -197,7 +197,6 @@ html.dark-mode {
     --au-line-strong: #35354a;
     --au-tick:        var(--kanagawa-base0C);
     --au-dim:         #9d9887;
-    --au-grid:        rgba(126, 156, 216, .045);
 
     /* The site uses 3px throughout; doxygen-awesome defaults are much rounder
      * and read as cards rather than as drawn panels. */
@@ -206,17 +205,6 @@ html.dark-mode {
     --border-radius-large:  4px;
 
     --separator-color: var(--au-line-strong);
-}
-
-/* --- the grid --------------------------------------------------------
- * Under the content column only. Running it under the sidebar as well makes
- * the tree hard to read at this contrast. */
-#doc-content {
-    background-image:
-        linear-gradient(var(--au-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--au-grid) 1px, transparent 1px);
-    background-size: 28px 28px;
-    background-attachment: fixed;
 }
 
 /* --- sidebar masthead ------------------------------------------------
@@ -238,18 +226,12 @@ html.dark-mode {
     content: "API reference";
     display: block;
     margin-bottom: .45rem;
-    padding-left: 3.35rem;
     font-family: var(--font-family-monospace);
     font-size: .68rem;
     font-weight: 400;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--au-tick);
-    /* The dashed leader from the site's section labels, drawn in the gutter
-     * the padding above reserves for it. */
-    background: repeating-linear-gradient(90deg,
-                var(--au-tick) 0 5px, transparent 5px 9px) no-repeat 0 .55em;
-    background-size: 2.5rem 1px;
 }
 
 #projectnumber {

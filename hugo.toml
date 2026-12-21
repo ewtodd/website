@@ -12,9 +12,9 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
 description = "Nuclear measurement, reproducible analysis, and the software that goes with it."
-tagline = "Physicist working on nuclear measurement at Michigan and Argonne. Fan of free and open-source software, homelabber, and birder."
-role = "Ph.D. candidate in physics"
-affiliation = "University of Michigan"
+tagline = "Physicist working on nuclear measurement at Argonne. Fan of free and open-source software, homelabber, and birder."
+role = "Research Aide"
+affiliation = "Argonne National Laboratory"
 group = "Applied Nuclear Science Group"
 lab = "Low Energy Physics Group, Argonne National Laboratory"
 email = "ewtodd@umich.edu"

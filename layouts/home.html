@@ -22,7 +22,7 @@
         {{ range .sections }}{{ if eq .id "publications" }}{{ $pubs = len .references }}{{ end }}{{ end }}
         {{ if $pubs }}<span><i class="dot" aria-hidden="true"></i>{{ $pubs }} publications</span>{{ end }}
       {{ end }}
-      <span><i class="dot" aria-hidden="true"></i>Ann Arbor, MI</span>
+      <span><i class="dot" aria-hidden="true"></i>Lemont, IL</span>
       <span class="tail"><a href="https://orcid.org/{{ site.Params.orcid }}" rel="noopener">ORCID {{ site.Params.orcid }}</a></span>
     </div>
   </div>
@@ -41,7 +41,7 @@
       {{ partial "eyebrow.html" (dict "idx" "01" "label" "Research") }}
       <h2>Research</h2>
     </div>
-    <div class="prose reveal">My dissertation research focuses primarily on two nuclear data measurements with next-generation applications: a <sup>72</sup>Ge(n,γ)<sup>73m</sup>Ge low energy gamma ray with implications for practical neutrino detection, and a <sup>37</sup>Cl(α, n)<sup>40</sup>K cross section relevant for molten salt reactor neutronics.</div>
+    <div class="prose reveal">My dissertation research focused on two nuclear data measurements with next-generation applications: a <sup>72</sup>Ge(n,γ)<sup>73m</sup>Ge low energy gamma ray with implications for practical neutrino detection, and a <sup>37</sup>Cl(α, n)<sup>40</sup>K cross section relevant for molten salt reactor neutronics.</div>
   </div>
 </section>
 

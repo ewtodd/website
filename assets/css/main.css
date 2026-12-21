@@ -5,9 +5,9 @@
  * MUSIC repositories so the portfolio and the API references read as one
  * system. Dark only, as there.
  *
- * The visual language is a technical drawing: a faint grid under everything,
- * hairline rules, corner ticks on panels, and mono uppercase labels used the
- * way a drawing sheet uses annotations. It is meant to sit next to Doxygen
+ * The visual language is a technical drawing: hairline rules, corner ticks on
+ * panels, and mono uppercase labels used the way a drawing sheet uses
+ * annotations. It is meant to sit next to Doxygen
  * output without looking like a different website.
  *
  * No web fonts and no build step beyond hugo — system stacks only, so a page
@@ -52,10 +52,6 @@
     --accent-soft: #5f7bb0;
     --tick: var(--base0C);
 
-    /* The drawing grid. Two scales, both barely there. */
-    --grid-minor: rgba(126, 156, 216, .045);
-    --grid-major: rgba(126, 156, 216, .075);
-
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
             "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
@@ -85,12 +81,6 @@ body {
     font-size: 17px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    /* The grid runs the full height of the document, under everything. */
-    background-image:
-        linear-gradient(var(--grid-minor) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-    background-size: 28px 28px;
-    background-attachment: fixed;
 }
 
 ::selection { background: var(--wave-blue2); color: var(--base05); }
@@ -122,22 +112,7 @@ hr {
     color: var(--tick);
 }
 
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: .85rem;
-    margin-bottom: 1.1rem;
-}
-/* A dashed leader line, as on a drawing callout. */
-.eyebrow::before {
-    content: "";
-    width: 2.5rem;
-    height: 1px;
-    flex: none;
-    background: repeating-linear-gradient(90deg,
-                var(--tick) 0 5px, transparent 5px 9px);
-    opacity: .7;
-}
+.eyebrow { margin-bottom: 1.1rem; }
 
 .lede {
     color: var(--base06);
@@ -299,20 +274,6 @@ hr {
             rgba(31, 31, 40, .30) 60%,
             rgba(31, 31, 40, .55) 100%);
 }
-/* The same drawing grid as the page body, continued over the image. */
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        linear-gradient(var(--grid-major) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
-}
-
 /* Copy on the left, terminal on the right once there is room for both. */
 .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 60rem) {

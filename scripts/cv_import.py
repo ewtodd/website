@@ -120,7 +120,7 @@ TRANSPARENT_1 = {
 # Commands whose arguments are discarded entirely (spacing, layout, hints).
 DISCARD_1 = {
     "vspace", "hspace", "vspace*", "hspace*", "label", "index", "phantom",
-    "raisebox", "colorlet", "definecolor", "setlength", "addbibresource",
+    "raisebox", "color", "colorlet", "definecolor", "setlength", "addbibresource",
     "input", "include", "hypersetup", "usepackage", "documentclass",
     "moderncvcolor", "moderncvstyle", "name", "nopagenumbers", "makecvhead",
 }
@@ -218,6 +218,12 @@ class TexParser:
             if c == "\\":
                 self.i += 1
                 name = self._read_name()
+                # `_\mathrm{nr}`: a one-argument command takes its argument
+                # into the script with it, as it does in TeX.
+                if name in WRAPPERS or name in TRANSPARENT_1:
+                    arg = self._read_group()
+                    if arg is not None:
+                        return f"\\{name}{{{arg}}}"
                 return "\\" + name
             self.i += 1
             return c
@@ -325,6 +331,17 @@ class TexParser:
             a = self._read_group() or ""
             b = self._read_group() or ""
             return f"<sup>{sub_convert(a, True)}</sup>{sub_convert(b, math)}"
+
+        if name == "textcolor":
+            # [model]{colour}{text}. Gray is how the PDF sets an aside apart,
+            # so it keeps that meaning here; any other colour is decoration
+            # and only the text survives.
+            self._read_optional()
+            colour = (self._read_group() or "").strip()
+            text = sub_convert(self._read_group() or "", math)
+            if colour.startswith(("gray", "grey")):
+                return f'<span class="muted">{text}</span>'
+            return text
 
         if name == "yearabove":
             # {month}{year} typeset stacked in the PDF; reads better inline.

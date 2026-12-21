@@ -41,11 +41,11 @@
     "curriculum-vitae": {
       "flake": false,
       "locked": {
-        "lastModified": 1792612037,
-        "narHash": "sha256-D6fK6qttAGSm4PdxDmFZ8sWm32/aTFM5C5JyntytNvY=",
+        "lastModified": 1797873727,
+        "narHash": "sha256-usSHPJb2Xo8nrT/zjdiroK8yniUSxMVhRZ9JlQ6MnDs=",
         "owner": "ewtodd",
         "repo": "Curriculum-Vitae",
-        "rev": "8f9291905ffad5d96799249ecc47e13d93abf23a",
+        "rev": "ffd237b89f412f3d12b146602a4a2dc86f52b85a",
         "type": "github"
       },
       "original": {
