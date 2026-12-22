@@ -120,10 +120,9 @@ as the root of `docs.ethanwtodd.com`.
 
 ## Design
 
-Kanagawa base16, dark only, matching `doc/theme/custom.css` in the
-Analysis-Utilities and MUSIC repositories so the portfolio and the generated
-references read as one system. The visual language is a technical drawing: a
-faint grid under everything, hairline rules, corner ticks on panels, and mono
+Kanagawa base16, dark only, shared with `assets/css/doxygen.css` so the
+portfolio and the generated references read as one system. The visual language
+is a technical drawing: hairline rules, corner ticks on panels, and mono
 uppercase labels used the way a drawing sheet uses annotations.
 
 No web fonts. A page makes one request for CSS, one for a small script, and
