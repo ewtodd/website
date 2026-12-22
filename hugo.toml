@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
 description = "Nuclear measurement, reproducible analysis, and the software that goes with it."
-tagline = "Physicist working on nuclear measurement at Argonne. Fan of free and open-source software, homelabber, and birder."
+# The home page tagline lives in content/_index.md (description:), not here.
 role = "Research Aide"
 affiliation = "Argonne National Laboratory"
 group = "Applied Nuclear Science Group"

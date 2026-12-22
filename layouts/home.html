@@ -6,7 +6,7 @@
     <div class="hero-copy">
       {{ partial "eyebrow.html" (dict "label" (printf "%s · %s" site.Params.role site.Params.affiliation)) }}
       <h1>{{ .Title }}</h1>
-      <p class="role">{{ site.Params.tagline }}</p>
+      <p class="role">{{ .Description }}</p>
       <div class="prose hero-intro">{{ .Content }}</div>
     </div>
   </div>
@@ -41,7 +41,9 @@
       {{ partial "eyebrow.html" (dict "idx" "01" "label" "Research") }}
       <h2>Research</h2>
     </div>
-    <div class="prose reveal">My dissertation research focused on two nuclear data measurements with next-generation applications: a <sup>72</sup>Ge(n,γ)<sup>73m</sup>Ge low energy gamma ray with implications for practical neutrino detection, and a <sup>37</sup>Cl(α, n)<sup>40</sup>K cross section relevant for molten salt reactor neutronics.</div>
+    {{- with site.GetPage "/research" }}
+    <div class="prose reveal">{{ .Content }}</div>
+    {{- end -}}
   </div>
 </section>
 
