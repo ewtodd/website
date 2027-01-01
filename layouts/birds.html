@@ -1,5 +1,5 @@
 {{ define "hero" }}
-{{- $birds := site.Data.birds -}}
+{{- $birds := hugo.Data.birds -}}
 <header class="pagehead"><div class="wrap">
   {{ partial "eyebrow.html" (dict "label" "Public lifelist") }}
   <h1>Birds</h1>
@@ -16,7 +16,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{- $birds := site.Data.birds -}}
+{{- $birds := hugo.Data.birds -}}
 <section class="section">
   <div class="wrap">
     {{ if not $birds }}

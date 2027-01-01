@@ -1,6 +1,6 @@
 {{ define "hero" }}
-{{- $birds := site.Data.birds -}}
-{{- $gallery := site.Data.gallery -}}
+{{- $birds := hugo.Data.birds -}}
+{{- $gallery := hugo.Data.gallery -}}
 <header class="pagehead"><div class="wrap">
   {{ partial "eyebrow.html" (dict "label" "Birds") }}
   <h1>Birds</h1>
@@ -9,8 +9,8 @@
 {{ end }}
 
 {{ define "main" }}
-{{- $birds := site.Data.birds -}}
-{{- $gallery := site.Data.gallery -}}
+{{- $birds := hugo.Data.birds -}}
+{{- $gallery := hugo.Data.gallery -}}
 <section class="section"><div class="wrap">
   {{ with .Content }}<div class="prose" style="margin-bottom:1.5rem">{{ . }}</div>{{ end }}
 

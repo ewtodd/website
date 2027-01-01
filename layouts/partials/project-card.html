@@ -11,7 +11,7 @@
       {{ with $p.Params.status }}<span class="chip on">{{ . }}</span>{{ end }}
     </div>
     <h3>{{ $p.Title }}</h3>
-    <p>{{ $p.Params.summary | default $p.Description }}</p>
+    <p>{{ $p.RawSummary | default $p.Description }}</p>
     <div class="tail">
       <div class="chips">
         {{ range first 5 $p.Params.stack }}<span class="chip">{{ . }}</span>{{ end }}
